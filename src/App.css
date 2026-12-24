@@ -5,47 +5,37 @@
 
 body {
     margin: 0;
-    font-size: 1.6rem;
     height: 100%;
     font-family: Montserrat, Arial, Helvetica, sans-serif;
     overflow: hidden;
 }
 
-html {
-    font-size: 10px;
-    height: 100%;
+.carga_container {
+    display: grid;
+    grid-template: "a" 1fr;
+    font-weight: bold;
+    font-size: 1.8rem;
 }
-
-.capa {
-    width: 100%;
-    height: 100%;
-}
-
-.capa_main {
-    width: 100%;
-    min-height: 100%;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
 .capa_fondo {
-    content: "";
+    grid-area: a;
     width: 100%;
-    height: 100%;
-    position: absolute;
+    min-height: 100vh;
+    min-height: 100dvh;
     z-index: -1;
-    filter: blur(3rem);
-    background-image: url("../assets/Fondo.PNG");
+    background-image: url("../src/assets/Fondo.PNG");
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
 }
 
+.carga {
+    grid-area: a;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
 .carga_porcentaje {
-    font-size: 7rem;
-    font-weight: bold;
     color: var(--letter-color);
     text-align: center;
     text-shadow:
@@ -54,16 +44,12 @@ html {
 }
 
 .carga_bottom {
-    padding: 2.5rem;
-    font-size: 2rem;
+    padding: 1rem 2rem;
     border: none;
-    width: 100%;
     border-radius: 5px;
-    font-weight: bold;
     color: var(--letter-color);
     background-color: var(--primary-color);
     box-shadow: -3px 0 3px #000;
-    cursor: pointer;
     transition: all 0.3s ease;
 }
 
@@ -74,10 +60,7 @@ html {
 }
 
 .carga_completa {
-    display: none;
     color: var(--letter-color);
-    font-weight: 600;
-    font-size: 3.5rem;
     text-shadow:
         -3px 0 1px #000,
         1px 0 1px #000,

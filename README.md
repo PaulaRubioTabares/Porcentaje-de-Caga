@@ -1,16 +1,30 @@
-# React + Vite
+# React + Vite + Ts
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Practica con useState para mejorar el enfoque de una imagen de fond mediante dos botones:
 
-Currently, two official plugins are available:
+-- El primero, BtnCarga, da inicio al cambio en el "blur" de la imagen de fondo mediante un "%" de carga utilizando la función setInterval que programa una tarea repetitiva cada 20 mili-segundos.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+window.setInterval deja explícito que usamos el temporizador del navegador
 
-## React Compiler
+-- El segundo botón se crea para devolver los valores a su estado inicial y volver a ver el efecto de blur
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+//------------------------------------------
 
-## Expanding the ESLint configuration
+Se usan tres useState, para tres valores que van cambiando y se deben volver a cargar en el Doom
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+-- Contador de 0 a 100 para mostrar el % de carga:
+const [porcentaje, setPorcentaje] = useState(0);
+
+-- Para mostrar mensaje carga completa en BtnVolver:  
+ const [carga, setCarga] = useState(true);
+
+-- Para cambiar el valor que va a tener el blur del fondo:
+const [fondo, setFondo] = useState(`blur(3rem)`);
+
+//------------------------------------------
+
+Manejando los cambios de estado en el if
+if (percent > 100) {...}
+else {...}
+
+Dependiendo sea el caso, si la carga llegó o no al 100%
