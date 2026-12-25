@@ -28,3 +28,20 @@ if (percent > 100) {...}
 else {...}
 
 Dependiendo sea el caso, si la carga llegó o no al 100%
+
+//------------------------------------------
+
+Si se llega a crear más contenido en la página, como añadir pages entonces se debe hacer que "componente se desmonte" esto mediante un useEffect con un **clearInterval**:
+
+-- Algo así:
+
+useEffect(() => {
+return () => {
+if (intervalRef.current !== null) {
+window.clearInterval(intervalRef.current);
+intervalRef.current = null;
+}
+};
+}, []);
+
+Sin el useEffect de limpieza, el setInterval no se entera de que la pantalla ya no existe: sigue disparándose cada 20 ms en segundo plano, gastando memoria/CPU e intentando actualizar estados de algo que ya se fue.
